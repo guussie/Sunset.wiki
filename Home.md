@@ -4,7 +4,7 @@ This Wiki describes how to retrieve sunset time from the web and publish this ti
 
 We are going to use the API from [Sunrise-Sunset.org](www.sunrise-sunset.org) 
 
-The IP address of this web site was found with [www.site24x7.com](www.site24x7.com): 45.33.59.78
+The IP address of this web site was found with [www.site24x7.com](www.site24x7.com): 45.33.59.78. We will need this when we are going to use the TCPClient method. However, we will use the WebHooks method for the time being.
 
 We also need the Latitude and Longitude data, this can be found with [www.latlong.net](www.latlong.net)
 
@@ -12,4 +12,28 @@ In our case this was (Brussels):
 
 Latitude: 50.850346
 Longitude  4.351721
+
+In setup(), add this:
+
+    Particle.subscribe("hook-response/sunset", myHandler3, MY_DEVICES);
+
+The handler looks like this:
+
+    void myHandler3(const char *event, const char *data) {
+      Particle.publish("Sunset data: ", *data, PRIVATE);
+      return 1;
+    }
+
+Create a webhook as follows:
+
+    name: "sunset"
+    URL: https://api.sunrise-sunset.org/json?
+    Request type: GET
+    Specify the correct device
+
+Advanced settings, custom:
+
+    lat      50.850346
+    lng       4.351721
+    date     today
 
