@@ -34,6 +34,7 @@ Create a webhook as follows:
 Advanced settings, custom:
 
     lat      50.850346
-    lng       4.351721
+    lng      4.351721
     date     today
 
+This setup will return all the data, but we only want the sunset time. So we need to extract that information.
