@@ -39,4 +39,7 @@ Advanced settings, custom:
     lng      4.351721
     date     today
 
-This setup will return all the data, but we only want the sunset time. So we need to extract that information.
+This setup will return all the data, but we only want the sunset time. So we need to extract that information, as can be seen in the Handler.
+
+The time we retrieve is UCT, but we need CET for Brussels.
+
