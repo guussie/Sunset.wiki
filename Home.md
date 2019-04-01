@@ -20,8 +20,10 @@ In setup(), add this:
 The handler looks like this:
 
     void myHandler3(const char *event, const char *data) {
-      Particle.publish("Sunset data: ", *data, PRIVATE);
-      return 1;
+        String s1 = data;
+        int index1 = s1.indexOf("sunset");
+        String s2 = s1.substring(index1+9, index1+13);
+        Particle.publish("Sunset time", s2, PRIVATE);                // this is the actual sunset time
     }
 
 Create a webhook as follows:
