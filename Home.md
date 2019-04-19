@@ -8,7 +8,7 @@ The IP address of this web site was found with [www.site24x7.com](www.site24x7.c
 
 We also need the Latitude and Longitude data, this can be found with [www.latlong.net](www.latlong.net)
 
-In our case this was (Brussels):
+In our case (Brussels) this was:
 
 Latitude: 50.850346
 Longitude  4.351721
